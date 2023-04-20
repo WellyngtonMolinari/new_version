@@ -1,16 +1,39 @@
-import { View, Dimensions, StyleSheet, Image } from "react-native"
-import React, { useRef } from "react"
+import {
+  View,
+  Dimensions,
+  StyleSheet,
+  Image,
+  Text,
+  TouchableOpacity,
+} from "react-native"
+import React, { useRef, useState } from "react"
 import { colors, defaultStyle } from "../styles/styles"
 import Header from "../components/Header"
 import Carousel from "react-native-snap-carousel"
+import { Avatar } from "react-native-paper"
 
 const SLIDER_WIDTH = Dimensions.get("window").width
 const ITEM_WIDTH = SLIDER_WIDTH
+const iconOptions = {
+  size: 20,
+  style: {
+    borderRadius: 5,
+    backgroundColor: colors.color5,
+    height: 25,
+    width: 25,
+  },
+}
 
 const ProductDetails = ({ route: { params } }) => {
   console.log(params.id)
 
+  const name = "Macbook pro"
+  const price = 299
+  const stock = 6
+  const description =
+    "lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip"
   const isCarousel = useRef(null)
+  const [quantity, setQuantity] = useState(1)
 
   const images = [
     {
@@ -22,6 +45,19 @@ const ProductDetails = ({ route: { params } }) => {
       url: "https://static.vecteezy.com/system/resources/previews/000/553/995/original/cartoon-hand-making-positive-thumbs-up-gesture-vector.jpg",
     },
   ]
+
+  const incrementQty = () => {
+    if (stock <= quantity) {
+      return
+    }
+    setQuantity((prev) => prev + 1)
+  }
+  const decrementQty = () => {
+    if (quantity > 1) {
+      setQuantity((prev) => prev - 1)
+    }
+  }
+
   return (
     <View
       style={{
@@ -42,6 +78,83 @@ const ProductDetails = ({ route: { params } }) => {
         data={images}
         renderItem={CarouselCardItem}
       />
+
+      <View
+        style={{
+          backgroundColor: colors.color2,
+          padding: 35,
+          flex: 1,
+          marginTop: -380,
+          borderTopLeftRadius: 55,
+          borderTopRightRadius: 55,
+        }}
+      >
+        <Text
+          numberOfLines={2}
+          style={{
+            fontSize: 25,
+          }}
+        >
+          {name}
+        </Text>
+
+        <Text
+          style={{
+            fontSize: 18,
+            fontWeight: "900",
+          }}
+        >
+          R${price}
+        </Text>
+
+        <Text
+          style={{
+            letterSpacing: 1,
+            lineHeight: 20,
+            marginVertical: 15,
+          }}
+          numberOfLines={8}
+        >
+          {description}
+        </Text>
+
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+            paddingHorizontal: 5,
+          }}
+        >
+          <Text
+            style={{
+              color: colors.color3,
+              fontWeight: "100",
+            }}
+          >
+            Quantity
+          </Text>
+
+          <View
+            style={{
+              width: 80,
+              flexDirection: "row",
+              justifyContent: "space-between",
+              alignContent: "center",
+            }}
+          >
+            <TouchableOpacity onPress={decrementQty}>
+              <Avatar.Icon icon={"minus"} {...iconOptions} />
+            </TouchableOpacity>
+
+            <Text style={style.quantity}>{quantity}</Text>
+
+            <TouchableOpacity onPress={incrementQty}>
+              <Avatar.Icon icon={"plus"} {...iconOptions} />
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
     </View>
   )
 }
@@ -65,6 +178,16 @@ const style = StyleSheet.create({
     width: ITEM_WIDTH,
     resizeMode: "contain",
     height: 250,
+  },
+  quantity: {
+    backgroundColor: colors.color4,
+    height: 25,
+    width: 25,
+    textAlignVertical: "center",
+    textAlign: "center",
+    borderWidth: 1,
+    borderRadius: 5,
+    borderColor: colors.color5,
   },
 })
 
