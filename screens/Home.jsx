@@ -7,6 +7,7 @@ import SearchModal from "../components/SearchModal"
 import ProductCard from "../components/ProductCard"
 import { useNavigation } from "@react-navigation/native"
 import Footer from "../components/Footer"
+import Heading from "../components/Heading"
 
 const categories = [
   { category: "Nice", _id: "dasdae3" },
@@ -84,10 +85,7 @@ const Home = () => {
         >
           {/* Heading */}
 
-          <View>
-            <Text style={{ fontSize: 25 }}>Nossos</Text>
-            <Text style={{ fontSize: 25, fontWeight: "900" }}>Produtos</Text>
-          </View>
+          <Heading text1="Nossos" text2="Produtos"/>
 
           {/* Search Bar */}
 

@@ -8,8 +8,9 @@ const Header = ({ back, emptyCart = false }) => {
   const navigate = useNavigation()
   const route = useRoute()
   const emptyCartHandler = () => {
-    console.log("empty cart")
+    console.log("Empty cart")
   }
+
   return (
     <>
       {back && (
@@ -20,7 +21,7 @@ const Header = ({ back, emptyCart = false }) => {
             top: 40,
             zIndex: 10,
           }}
-          onPress={emptyCart ? emptyCartHandler : () => navigate.goBack()}
+          onPress={() => navigate.goBack()}
         >
           <Avatar.Icon
             style={{
@@ -28,7 +29,7 @@ const Header = ({ back, emptyCart = false }) => {
             }}
             icon={"arrow-left"}
             color={
-                route.name === "productdetails" ? colors.color2 : colors.color3
+              route.name === "productdetails" ? colors.color2 : colors.color3
             }
           />
         </TouchableOpacity>
@@ -41,7 +42,7 @@ const Header = ({ back, emptyCart = false }) => {
           top: 40,
           zIndex: 10,
         }}
-        onPress={() => navigate.navigate("cart")}
+        onPress={emptyCart ? emptyCartHandler : () => navigate.navigate("cart")}
       >
         <Avatar.Icon
           style={{
