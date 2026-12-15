@@ -40,6 +40,6 @@ Os comandos disponíveis estão definidos em `package.json`. A execução depend
 
 ## Estado do projeto
 
-Este repositório permanece privado e independente porque contém uma aplicação mobile com estrutura própria, diferente dos pequenos exercícios agrupados em Learning-Projects. O código apresenta dados de catálogo de demonstração; não há backend de produção identificado nesta revisão.
+Este repositório é público e independente porque contém uma aplicação mobile com estrutura própria, diferente dos pequenos exercícios agrupados em Learning-Projects. A publicação do código não significa que o aplicativo esteja pronto para uso ou distribuição. O código apresenta dados de catálogo de demonstração; não há backend de produção identificado nesta revisão.
 
 O projeto deve ser considerado um protótipo em desenvolvimento, não um aplicativo pronto para publicação.
